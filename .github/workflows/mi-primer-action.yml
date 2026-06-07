@@ -1,0 +1,25 @@
+name: Automatizacion con Github Actions
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  explorar-repositorio:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Descargar código a la maquina
+        uses: actions/checkout@v4
+
+      - name: Escribimos mensaje de feedback
+        run: echo "Action de Github realizado con éxito."
+
+      - name: Comprobación Descarga de fichros
+        run: ls -la
